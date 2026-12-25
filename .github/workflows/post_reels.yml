@@ -1,0 +1,58 @@
+name: Post YouTube Shorts to Instagram Reels
+
+on:
+  schedule:
+    # Runs hourly; ig_poster.py enforces DAILY_LIMIT=15 per rolling 24h
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  post-reel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Deno (for yt-dlp YouTube extraction)
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Install system ffmpeg & Python dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+
+      - name: Download, encode 1080p, and publish next Short
+        env:
+          YOUTUBE_URL: ${{ secrets.YOUTUBE_URL }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DAILY_LIMIT: "15"
+          POSTS_PER_RUN: "1"
+          VIDEO_MODE: "auto"
+          MAX_DURATION_SECONDS: "900"
+          CAPTION_TEMPLATE: "{title}"
+          DELETE_AFTER_PUBLISH: "true"
+        run: python ig_poster.py --run
+
+      - name: Save updated state.json
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Reels posting state"
+            git push
+          fi
