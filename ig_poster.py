@@ -120,7 +120,12 @@ def _fetch_playlist_entries(url: str, limit: int) -> list[dict[str, Any]]:
     return videos[:limit]
 
 
-def sync_youtube_queue(youtube_url: str, state: dict[str, Any], limit: int = 500) -> int:
+def sync_youtube_queue(
+    youtube_url: str,
+    state: dict[str, Any],
+    limit: int = 500,
+    prepend_new: bool = False,
+) -> int:
     """Fetch video metadata from YouTube channel/playlist URL(s) without downloading videos."""
     if not youtube_url:
         raise ValueError("YOUTUBE_URL is not set in .env")
@@ -136,7 +141,7 @@ def sync_youtube_queue(youtube_url: str, state: dict[str, Any], limit: int = 500
     known_ids.update(state["posted"].keys())
     known_ids.update(state["skipped"].keys())
 
-    added = 0
+    new_items: list[dict[str, Any]] = []
     for entry in entries:
         vid = entry.get("id")
         if not vid or vid in known_ids:
@@ -144,7 +149,7 @@ def sync_youtube_queue(youtube_url: str, state: dict[str, Any], limit: int = 500
         url = entry.get("url") or f"https://www.youtube.com/watch?v={vid}"
         if not url.startswith("http"):
             url = f"https://www.youtube.com/watch?v={vid}"
-        state["queue"].append(
+        new_items.append(
             {
                 "id": vid,
                 "title": entry.get("title") or vid,
@@ -153,10 +158,14 @@ def sync_youtube_queue(youtube_url: str, state: dict[str, Any], limit: int = 500
             }
         )
         known_ids.add(vid)
-        added += 1
 
-    save_state(state)
-    return added
+    if new_items:
+        if prepend_new:
+            state["queue"] = new_items + state["queue"]
+        else:
+            state["queue"].extend(new_items)
+        save_state(state)
+    return len(new_items)
 
 
 def probe_video_dimensions(ffmpeg_path: str, video_path: Path) -> tuple[int, int, float]:
@@ -465,6 +474,11 @@ def run_pipeline(cfg: Config, dry_run: bool = False) -> None:
         print("Queue is empty; syncing from YouTube...")
         added = sync_youtube_queue(cfg.youtube_url, state)
         print(f"Added {added} videos to queue.")
+    elif cfg.youtube_url:
+        # Check the latest 25 Shorts so newly uploaded videos tomorrow/forward are posted first
+        added = sync_youtube_queue(cfg.youtube_url, state, limit=25, prepend_new=True)
+        if added:
+            print(f"Found {added} new YouTube Shorts; added to front of queue.")
 
     if not state["queue"]:
         print("No remaining videos to publish.")
