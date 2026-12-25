@@ -5,6 +5,15 @@ on:
     # Runs hourly; ig_poster.py enforces DAILY_LIMIT=15 per rolling 24h
     - cron: "0 * * * *"
   workflow_dispatch:
+    inputs:
+      posts_per_run:
+        description: "Number of videos to post in this run"
+        required: false
+        default: "1"
+      daily_limit:
+        description: "Max posts allowed in rolling 24h"
+        required: false
+        default: "15"
 
 permissions:
   contents: write
@@ -39,8 +48,8 @@ jobs:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          DAILY_LIMIT: "15"
-          POSTS_PER_RUN: "1"
+          DAILY_LIMIT: ${{ github.event.inputs.daily_limit || '15' }}
+          POSTS_PER_RUN: ${{ github.event.inputs.posts_per_run || '1' }}
           VIDEO_MODE: "auto"
           MAX_DURATION_SECONDS: "900"
           CAPTION_TEMPLATE: "{title}"
