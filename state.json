@@ -1,12 +1,6 @@
 {
   "queue": [
     {
-      "id": "Qvw_zSIBEVY",
-      "title": "Circumcision of the heart | #dailydevotion #trending",
-      "url": "https://www.youtube.com/shorts/Qvw_zSIBEVY",
-      "duration": null
-    },
-    {
       "id": "CXHx-jzxkOY",
       "title": "Psalm 19: The Word of God and the Fear of the Lord. | #dailydevotion #holyspirit",
       "url": "https://www.youtube.com/shorts/CXHx-jzxkOY",
@@ -2688,6 +2682,11 @@
       "title": "Why do you celebrate christmas?  | #dailydevotion #trending",
       "ig_media_id": "17998703334073904",
       "published_at": "2026-12-25T10:26:35.676336+00:00"
+    },
+    "Qvw_zSIBEVY": {
+      "title": "Circumcision of the heart | #dailydevotion #trending",
+      "ig_media_id": "18113500583202668",
+      "published_at": "2026-12-25T10:31:01.399764+00:00"
     }
   },
   "failed": {
@@ -2695,6 +2694,11 @@
       "title": "Why do you celebrate christmas?  | #dailydevotion #trending",
       "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '--cookies', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/cookies.txt', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/FpEEBbvcBf0.raw.%(ext)s', 'https://www.youtube.com/shorts/FpEEBbvcBf0']' returned non-zero exit status 1.",
       "at": "2026-12-25T10:21:02.370363+00:00"
+    },
+    "CXHx-jzxkOY": {
+      "title": "Psalm 19: The Word of God and the Fear of the Lord. | #dailydevotion #holyspirit",
+      "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '--remote-components', 'ejs:github', '--cookies', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/cookies.txt', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/CXHx-jzxkOY.raw.%(ext)s', 'https://www.youtube.com/shorts/CXHx-jzxkOY']' returned non-zero exit status 1.",
+      "at": "2026-12-25T10:31:02.709818+00:00"
     }
   },
   "skipped": {}
