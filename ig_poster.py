@@ -208,6 +208,11 @@ def download_and_prepare_video(item: dict[str, Any], cfg: Config) -> Path:
     if final_path.exists():
         return final_path
 
+    cookies_path = WORK_DIR / "cookies.txt"
+    cookies_env = os.getenv("YOUTUBE_COOKIES", "").strip()
+    if cookies_env:
+        cookies_path.write_text(cookies_env, encoding="utf-8")
+
     ffmpeg_path = find_ffmpeg()
     dl_cmd = [
         sys.executable,
@@ -221,6 +226,7 @@ def download_and_prepare_video(item: dict[str, Any], cfg: Config) -> Path:
         "5",
         "--retry-sleep",
         "3",
+        *(["--cookies", str(cookies_path)] if cookies_path.exists() else []),
         "-f",
         "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b",
         "--merge-output-format",
