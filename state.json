@@ -1,12 +1,6 @@
 {
   "queue": [
     {
-      "id": "FpEEBbvcBf0",
-      "title": "Why do you celebrate christmas?  | #dailydevotion #trending",
-      "url": "https://www.youtube.com/shorts/FpEEBbvcBf0",
-      "duration": null
-    },
-    {
       "id": "Qvw_zSIBEVY",
       "title": "Circumcision of the heart | #dailydevotion #trending",
       "url": "https://www.youtube.com/shorts/Qvw_zSIBEVY",
@@ -2689,7 +2683,13 @@
       "duration": null
     }
   ],
-  "posted": {},
+  "posted": {
+    "FpEEBbvcBf0": {
+      "title": "Why do you celebrate christmas?  | #dailydevotion #trending",
+      "ig_media_id": "17998703334073904",
+      "published_at": "2026-12-25T10:26:35.676336+00:00"
+    }
+  },
   "failed": {
     "FpEEBbvcBf0": {
       "title": "Why do you celebrate christmas?  | #dailydevotion #trending",
