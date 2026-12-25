@@ -2693,8 +2693,8 @@
   "failed": {
     "FpEEBbvcBf0": {
       "title": "Why do you celebrate christmas?  | #dailydevotion #trending",
-      "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/FpEEBbvcBf0.raw.%(ext)s', 'https://www.youtube.com/shorts/FpEEBbvcBf0']' returned non-zero exit status 1.",
-      "at": "2026-12-25T10:07:02.572384+00:00"
+      "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '--cookies', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/cookies.txt', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/FpEEBbvcBf0.raw.%(ext)s', 'https://www.youtube.com/shorts/FpEEBbvcBf0']' returned non-zero exit status 1.",
+      "at": "2026-12-25T10:21:02.370363+00:00"
     }
   },
   "skipped": {}
