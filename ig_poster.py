@@ -226,6 +226,8 @@ def download_and_prepare_video(item: dict[str, Any], cfg: Config) -> Path:
         "5",
         "--retry-sleep",
         "3",
+        "--remote-components",
+        "ejs:github",
         *(["--cookies", str(cookies_path)] if cookies_path.exists() else []),
         "-f",
         "bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b",
