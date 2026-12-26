@@ -2691,6 +2691,11 @@
       "title": "Jesus is the Lord of the Sabbath, who sanctifies you and me. | #dailydevotion #holyspirit #holy",
       "error": "403 Client Error: Forbidden for url: https://graph.facebook.com/v27.0/18139414978890526?fields=status_code%2Cstatus&access_token=EAAQl8g26ZAt8BTUXsq7taj4VvgUTmB4ZCeLdyZC6OylgCja8ocis6gJZC4zeVieHglCxBiBFAIxrBVBollp6wPPfCnGbuOatDv8NEmxgWAdv9qHPe8MsULaCKOXVsM3eNjIMyvZB6I8AqMeZCZAYgas1PiENTJYSmkSjTzGnLdc2d3NePwrzjLnCIpFZBv6I",
       "at": "2026-12-25T11:25:25.551635+00:00"
+    },
+    "F16RcAEjsgE": {
+      "title": "Greatest in the Kingdom of God | #dailydevotion #trending",
+      "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '--remote-components', 'ejs:github', '--cookies', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/cookies.txt', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/F16RcAEjsgE.raw.%(ext)s', 'https://www.youtube.com/shorts/F16RcAEjsgE']' returned non-zero exit status 1.",
+      "at": "2026-12-26T05:28:44.181157+00:00"
     }
   },
   "skipped": {}
