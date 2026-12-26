@@ -84,12 +84,15 @@ def save_state(state: dict[str, Any]) -> None:
     STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def posts_in_last_24h(state: dict[str, Any]) -> int:
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def posts_today_ist(state: dict[str, Any]) -> int:
+    today = datetime.now(IST).date()
     count = 0
     for entry in state["posted"].values():
-        ts = datetime.fromisoformat(entry["published_at"])
-        if ts >= cutoff:
+        ts = datetime.fromisoformat(entry["published_at"]).astimezone(IST)
+        if ts.date() == today:
             count += 1
     return count
 
@@ -484,9 +487,9 @@ def run_pipeline(cfg: Config, dry_run: bool = False) -> None:
         print("No remaining videos to publish.")
         return
 
-    local_24h = posts_in_last_24h(state)
-    if local_24h >= cfg.daily_limit:
-        print(f"Local daily limit reached ({local_24h}/{cfg.daily_limit} in last 24h). Exiting.")
+    local_today = posts_today_ist(state)
+    if local_today >= cfg.daily_limit:
+        print(f"Daily limit reached ({local_today}/{cfg.daily_limit} today IST). Exiting.")
         return
 
     if not dry_run:
@@ -498,7 +501,7 @@ def run_pipeline(cfg: Config, dry_run: bool = False) -> None:
             print("Instagram API 24h quota reached. Exiting.")
             return
 
-    remaining_today = cfg.daily_limit - local_24h
+    remaining_today = cfg.daily_limit - local_today
     to_post = min(cfg.posts_per_run, remaining_today, len(state["queue"]))
 
     for _ in range(to_post):
@@ -556,7 +559,7 @@ def main() -> None:
             f"Posted: {len(state['posted'])} | "
             f"Skipped: {len(state['skipped'])} | "
             f"Failed: {len(state['failed'])} | "
-            f"Last 24h: {posts_in_last_24h(state)}/{cfg.daily_limit}"
+            f"Today (IST): {posts_today_ist(state)}/{cfg.daily_limit}"
         )
         return
 
