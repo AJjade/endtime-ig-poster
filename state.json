@@ -1,6 +1,12 @@
 {
   "queue": [
     {
+      "id": "ZDO5z5NgTJs",
+      "title": "Waiting on God. |  #dailydevotion #trending",
+      "url": "https://www.youtube.com/shorts/ZDO5z5NgTJs",
+      "duration": null
+    },
+    {
       "id": "KY91iUDX8cU",
       "title": "five reasons we should keep our Faith. | #dailydevotion",
       "url": "https://www.youtube.com/shorts/KY91iUDX8cU",
@@ -2718,6 +2724,11 @@
       "title": "five reasons we should keep our Faith. | #dailydevotion",
       "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '--remote-components', 'ejs:github', '--cookies', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/cookies.txt', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/KY91iUDX8cU.raw.%(ext)s', 'https://www.youtube.com/shorts/KY91iUDX8cU']' returned non-zero exit status 1.",
       "at": "2026-12-28T19:22:09.445508+00:00"
+    },
+    "ZDO5z5NgTJs": {
+      "title": "Waiting on God. |  #dailydevotion #trending",
+      "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '--remote-components', 'ejs:github', '--cookies', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/cookies.txt', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/ZDO5z5NgTJs.raw.%(ext)s', 'https://www.youtube.com/shorts/ZDO5z5NgTJs']' returned non-zero exit status 1.",
+      "at": "2026-12-29T08:36:54.552828+00:00"
     }
   },
   "skipped": {}
