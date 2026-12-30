@@ -1,6 +1,12 @@
 {
   "queue": [
     {
+      "id": "bdudnjPi6f8",
+      "title": "Citizens of Heaven | #dailydevotion #trending",
+      "url": "https://www.youtube.com/shorts/bdudnjPi6f8",
+      "duration": null
+    },
+    {
       "id": "ZDO5z5NgTJs",
       "title": "Waiting on God. |  #dailydevotion #trending",
       "url": "https://www.youtube.com/shorts/ZDO5z5NgTJs",
@@ -2729,6 +2735,11 @@
       "title": "Waiting on God. |  #dailydevotion #trending",
       "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '--remote-components', 'ejs:github', '--cookies', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/cookies.txt', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/ZDO5z5NgTJs.raw.%(ext)s', 'https://www.youtube.com/shorts/ZDO5z5NgTJs']' returned non-zero exit status 1.",
       "at": "2026-12-29T17:27:57.139074+00:00"
+    },
+    "bdudnjPi6f8": {
+      "title": "Citizens of Heaven | #dailydevotion #trending",
+      "error": "Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '-m', 'yt_dlp', '--ffmpeg-location', '/usr/bin/ffmpeg', '--retries', '5', '--fragment-retries', '5', '--retry-sleep', '3', '--remote-components', 'ejs:github', '--cookies', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/cookies.txt', '-f', 'bv*[height<=1920][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b', '--merge-output-format', 'mp4', '-o', '/home/runner/work/endtime-ig-poster/endtime-ig-poster/downloads/bdudnjPi6f8.raw.%(ext)s', 'https://www.youtube.com/shorts/bdudnjPi6f8']' returned non-zero exit status 1.",
+      "at": "2026-12-30T08:11:42.396068+00:00"
     }
   },
   "skipped": {}
